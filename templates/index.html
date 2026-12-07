@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyBrief — make the next step clear</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/" aria-label="StudyBrief home"><span class="brand-icon">b.</span> StudyBrief</a><span class="top-note">A small tool for a clearer start.</span><span class="prototype">STUDENT PROTOTYPE</span></header>
+<main>
+  <section class="intro"><div class="eyebrow"><span></span> FROM BRIEF TO NEXT STEP</div><h1>Less guessing.<br>More <em>getting started.</em></h1><p>Turn a long assignment brief into a checklist you can trace back to the original instructions.</p></section>
+  <div class="workspace">
+    <section class="panel input-panel" aria-labelledby="input-heading">
+      <div class="section-top"><span class="step">01</span><h2 id="input-heading">Start with the instructions</h2></div>
+      <form id="brief-form">
+        <div class="label-row"><label for="brief">Assignment brief</label><button id="sample" class="text-button" type="button">Try an example ↗</button></div>
+        <textarea id="brief" name="brief" minlength="30" maxlength="12000" required placeholder="Paste the assignment instructions here. Include the deliverables, deadline and submission details if available." aria-describedby="brief-help"></textarea>
+        <div class="input-footer"><span id="brief-help">English briefs work best in this prototype.</span><span id="counter">0 / 12,000</span></div>
+        <div class="controls"><div><label for="minutes">Your time budget</label><select id="minutes" name="minutes"><option value="60">1 hour</option><option value="120" selected>2 hours</option><option value="180">3 hours</option><option value="240">4 hours</option><option value="480">8 hours</option></select></div><div><label for="engine">Analysis mode</label><select id="engine" name="engine"><option value="local">Local NLP · no API needed</option><option value="llm" {% if not llm_available %}disabled{% endif %}>LLM assisted{% if not llm_available %} · not configured{% endif %}</option></select></div></div>
+        <p class="privacy" id="privacy">Local mode processes the text on this app’s server. It makes no external AI calls and does not save the brief to a database. Avoid personal or confidential material.</p>
+        <button class="primary" id="analyze" type="submit"><span>Make my brief clearer</span><span aria-hidden="true">→</span></button>
+        <p id="error" role="alert" hidden></p>
+      </form>
+      <div class="small-note"><span class="note-icon">i</span><p>A starting point, not your teacher. Always check the original brief before submitting your work.</p></div>
+    </section>
+    <section class="panel result-panel" aria-labelledby="output-heading" aria-busy="false">
+      <div class="section-top"><span class="step">02</span><h2 id="output-heading">Your next steps</h2><span id="mode-badge" class="badge" hidden></span></div>
+      <div id="empty"><div class="paper-stack"><div class="paper"><span></span><span></span><span></span><span></span><b>✓</b></div></div><h3>A little clarity goes a long way.</h3><p>Paste a brief or try the example.<br>Your checklist and suggested plan will appear here.</p><div class="empty-features"><span>Source references</span><span>Missing details</span><span>Time blocks</span></div></div>
+      <div id="results" hidden aria-live="polite">
+        <p id="summary" class="summary"></p>
+        <div class="result-toolbar"><span id="progress">0 items checked</span><button type="button" class="text-button" id="download">Download plan ↓</button></div>
+        <h3 class="result-label">CHECKLIST <span>Extracted from your brief</span></h3><div id="tasks"></div>
+        <div id="constraints-section" hidden><h3 class="result-label">CONSTRAINTS & OPTIONAL ITEMS</h3><ul id="constraints" class="evidence-list"></ul></div>
+        <div class="facts"><div><h3 class="result-label">DEADLINE</h3><ul id="deadlines" class="evidence-list"></ul></div><div><h3 class="result-label">SUBMISSION</h3><ul id="submission" class="evidence-list"></ul></div></div>
+        <h3 class="result-label">A SUGGESTED TIME PLAN <span>Adjust to your needs</span></h3><div id="schedule" class="schedule"></div>
+        <div class="questions-box"><h3>Before you begin</h3><ul id="questions"></ul></div>
+        <details><summary>Read the source statements</summary><ol id="sources"></ol></details>
+        <p id="notice" class="method-note"></p>
+      </div>
+    </section>
+  </div>
+  <footer><span>Built for the moment before you start.</span><span>Flask + local NLP · optional LLM integration</span></footer>
+</main>
+</body>
+</html>
